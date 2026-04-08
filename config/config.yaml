@@ -1,0 +1,80 @@
+# SEO Migration QA Checker Configuration
+# Production configuration for validating WordPress sites during RankMath -> SEOPress migration
+
+# Sites to validate - Add your website URLs here
+sites:
+  # Example: Replace these with your actual site URLs
+  # - 'https://yourwebsite.com'
+  # - 'https://anothersite.com'
+
+# Data Storage Configuration
+data_directory: 'data'
+reports_directory: 'data/reports'
+
+# Crawler Configuration
+crawl_delay: 1  # Seconds between requests (be respectful to servers)
+max_pages: 1000  # Maximum pages to crawl per site
+timeout: 30  # Request timeout in seconds
+user_agent: 'SEO-Migration-QA-Checker/1.0'
+
+# Report Configuration
+report_formats: ['html', 'csv']  # Available: html, csv, json
+
+# Validation Rules - What to check during SEO migration
+validation_rules:
+  title_tags: true          # Check for changes in page titles
+  meta_descriptions: true   # Check for changes in meta descriptions
+  h1_tags: true            # Check for changes in H1 tags
+  canonical_urls: true     # Check for changes in canonical URLs
+  redirects: true          # Check for new redirects or redirect changes
+  broken_links: true       # Check for broken internal/external links
+  images_alt_text: true    # Check for changes in image alt text
+  structured_data: true    # Check for changes in schema markup
+
+# Issue Severity Thresholds
+severity_thresholds:
+  critical:
+    missing_title: 0        # Any missing titles are critical
+    broken_internal_links: 5  # More than 5 broken internal links
+    missing_h1: 0          # Any missing H1 tags
+
+  high:
+    title_length_over: 60   # Titles over 60 characters
+    meta_desc_length_over: 160  # Meta descriptions over 160 characters
+    missing_alt_text: 10    # More than 10 images without alt text
+
+  medium:
+    title_length_under: 30  # Titles under 30 characters
+    meta_desc_length_under: 120  # Meta descriptions under 120 characters
+
+  low:
+    missing_open_graph: 20  # More than 20 pages without OG tags
+
+# Post-Migration Scanner Settings
+post_migration:
+  major_issue_filter:
+    # Minor issue types to exclude from major issue reports
+    minor_issue_types:
+      - 'whitespace_change'
+      - 'spacing_difference'
+      - 'capitalization_change'
+      - 'line_ending_variation'
+      - 'comment_formatting'
+      - 'indentation_difference'
+      - 'trailing_whitespace'
+      - 'empty_line_difference'
+
+    # Severity levels that qualify as major issues
+    major_severity_levels:
+      - 'critical'
+      - 'high'
+      - 'medium'
+
+    # Content change threshold (0.0-1.0, lower = more sensitive)
+    content_similarity_threshold: 0.70
+
+# Logging Configuration
+logging:
+  level: 'INFO'  # DEBUG, INFO, WARNING, ERROR
+  file_rotation: true
+  max_file_size_mb: 100
